@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0756a5">
+
+  <title>DocuTranslate Pro</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      color: #172b4d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0756a5, #07356e);
+      color: white;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #dceaff;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 17px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin: 12px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d6deea;
+      border-radius: 9px;
+      font-size: 14px;
+      background: white;
+    }
+
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .languages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .primary {
+      background: #0756a5;
+      color: white;
+    }
+
+    .secondary {
+      background: #e8f1fc;
+      color: #0756a5;
+    }
+
+    .success {
+      background: #13865c;
+      color: white;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #52647d;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #718096;
+      font-size: 12px;
+    }
+
+    @media(max-width: 500px) {
+      .languages {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>DocuTranslate Pro</h1>
+  <p>Translate documents, books and images</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>1. Importer un document</h2>
+
+    <input
+      type="file"
+      id="fileInput"
+      accept=".txt,.pdf,.docx,.png,.jpg,.jpeg"
+    >
+
+    <button class="secondary" id="extractBtn">
+      Extraire le texte
+    </button>
+
+    <button class="secondary" id="ocrBtn">
+      Reconnaissance OCR
+    </button>
+
+    <p class="status" id="fileStatus">
+      Aucun document sélectionné.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>2. Langues</h2>
+
+    <div class="languages">
+      <div>
+        <label for="sourceLang">Langue originale</label>
+        <select id="sourceLang">
+          <option value="en">Anglais</option>
+          <option value="fr">Français</option>
+          <option value="es">Espagnol</option>
+          <option value="de">Allemand</option>
+          <option value="it">Italien</option>
+          <option value="pt">Portugais</option>
+          <option value="nl">Néerlandais</option>
+          <option value="ru">Russe</option>
+          <option value="ar">Arabe</option>
+          <option value="zh-CN">Chinois</option>
+          <option value="ja">Japonais</option>
+          <option value="ko">Coréen</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="targetLang">Langue de traduction</label>
+        <select id="targetLang">
+          <option value="fr">Français</option>
+          <option value="en">Anglais</option>
+          <option value="es">Espagnol</option>
+          <option value="de">Allemand</option>
+          <option value="it">Italien</option>
+          <option value="pt">Portugais</option>
+          <option value="nl">Néerlandais</option>
+          <option value="ru">Russe</option>
+          <option value="ar">Arabe</option>
+          <option value="zh-CN">Chinois</option>
+          <option value="ja">Japonais</option>
+          <option value="ko">Coréen</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Texte original</h2>
+
+    <textarea
+      id="originalText"
+      placeholder="Le texte extrait de ton document apparaîtra ici..."
+    ></textarea>
+
+    <button class="primary" id="translateBtn">
+      Traduire le document
+    </button>
+
+    <p class="status" id="translateStatus"></p>
+  </section>
+
+  <section class="card">
+    <h2>4. Traduction</h2>
+
+    <textarea
+      id="translatedText"
+      placeholder="La traduction apparaîtra ici..."
+    ></textarea>
+
+    <button class="secondary" id="copyBtn">
+      Copier la traduction
+    </button>
+
+    <button class="secondary" id="txtBtn">
+      Télécharger en TXT
+    </button>
+
+    <button class="secondary" id="wordBtn">
+      Exporter en Word
+    </button>
+
+    <button class="success" id="pdfBtn">
+      Exporter en PDF
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  DocuTranslate Pro — Version gratuite
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const originalText = document.getElementById("originalText");
+const translatedText = document.getElementById("translatedText");
+
+const fileStatus = document.getElementById("fileStatus");
+const translateStatus = document.getElementById("translateStatus");
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+async function extractPDF(file) {
+  const data = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data}).promise;
+
+  let text = "";
+
+  for (let i = 1; i <= pdf.numPages; i++) {
+    fileStatus.textContent = "Lecture de la page " + i + " sur " + pdf.numPages;
+
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+
+    text += content.items.map(item => item.str).join(" ") + "\n";
+  }
+
+  return text;
+}
+
+async function extractDocument(file) {
+  const name = file.name.toLowerCase();
+
+  if (name.endsWith(".txt")) {
+    return await file.text();
+  }
+
+  if (name.endsWith(".pdf")) {
+    return await extractPDF(file);
+  }
+
+  if (name.endsWith(".docx")) {
+    const result = await mammoth.extractRawText({
+      arrayBuffer: await file.arrayBuffer()
+    });
+    return result.value;
+  }
+
+  return "";
+}
+
+document.getElementById("extractBtn").addEventListener("click", async () => {
+  const file = fileInput.files[0];
+
+  if (!file) {
+    fileStatus.textContent = "Sélectionne d'abord un document.";
+    return;
+  }
+
+  try {
+    fileStatus.textContent = "Extraction en cours...";
+
+    const text = await extractDocument(file);
+
+    if (!text.trim()) {
+      fileStatus.textContent =
+        "Aucun texte détecté. Essaie la reconnaissance OCR.";
+      return;
+    }
+
+    originalText.value = text;
+    fileStatus.textContent = "Extraction terminée avec succès.";
+  } catch (error) {
+    fileStatus.textContent = "Erreur : " + error.message;
+  }
+});
+
+async function runOCR(file) {
+  const result = await Tesseract.recognize(
+    file,
+    "eng+fra",
+    {
+      logger: message => {
+        if (message.status) {
+          fileStatus.textContent =
+            message.status + " " +
+            Math.round((message.progress || 0) * 100) + "%";
+        }
+      }
+    }
+  );
+
+  return result.data.text;
+}
+
+document.getElementById("ocrBtn").addEventListener("click", async () => {
+  const file = fileInput.files[0];
+
+  if (!file) {
+    fileStatus.textContent = "Sélectionne une image ou un PDF.";
+    return;
+  }
+
+  try {
+    fileStatus.textContent = "OCR en cours...";
+
+    if (file.type.startsWith("image/")) {
+      originalText.value = await runOCR(file);
+    } else if (file.name.toLowerCase().endsWith(".pdf")) {
+      const data = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({data}).promise;
+
+      let result = "";
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        fileStatus.textContent =
+          "OCR de la page " + i + " sur " + pdf.numPages;
+
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({scale: 1.5});
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        const ocr = await runOCR(canvas);
+        result += ocr + "\n";
+      }
+
+      originalText.value = result;
+    } else {
+      fileStatus.textContent = "Choisis une image ou un fichier PDF.";
+      return;
+    }
+
+    fileStatus.textContent = "Reconnaissance OCR terminée.";
+  } catch (error) {
+    fileStatus.textContent = "Erreur OCR : " + error.message;
+  }
+});
+
+function splitText(text, maxLength = 400) {
+  const words = text.split(/\s+/);
+  const chunks = [];
+  let current = "";
+
+  for (const word of words) {
+    if ((current + " " + word).length > maxLength && current) {
+      chunks.push(current);
+      current = word;
+    } else {
+      current += (current ? " " : "") + word;
+    }
+  }
+
+  if (current) chunks.push(current);
+
+  return chunks;
+}
+
+async function translateChunk(text, source, target) {
+  const url =
+    "https://api.mymemory.translated.net/get?q=" +
+    encodeURIComponent(text) +
+    "&langpair=" + encodeURIComponent(source + "|" + target);
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (!data.responseData ||
+      data.responseData.translatedText === undefined) {
+    throw new Error("Réponse de traduction invalide.");
+  }
+
+  if (data.responseStatus && data.responseStatus !== 200) {
+    throw new Error(data.responseDetails || "Erreur du service.");
+  }
+
+  return data.responseData.translatedText;
+}
+
+document.getElementById("translateBtn").addEventListener("click", async () => {
+  const text = originalText.value.trim();
+  const source = document.getElementById("sourceLang").value;
+  const target = document.getElementById("targetLang").value;
+
+  if (!text) {
+    translateStatus.textContent = "Ajoute d'abord un texte.";
+    return;
+  }
+
+  if (source === target) {
+    translateStatus.textContent =
+      "Choisis deux langues différentes.";
+    return;
+  }
+
+  const chunks = splitText(text);
+  let result = "";
+
+  try {
+    translatedText.value = "";
+    translateStatus.textContent =
+      "Traduction : 0 / " + chunks.length;
+
+    for (let i = 0; i < chunks.length; i++) {
+      const translated = await translateChunk(
+        chunks[i], source, target
+      );
+
+      result += translated + " ";
+      translatedText.value = result;
+
+      translateStatus.textContent =
+        "Traduction : " + (i + 1) + " / " + chunks.length;
+
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+
+    translateStatus.textContent = "Traduction terminée.";
+  } catch (error) {
+    translateStatus.textContent =
+      "Erreur : " + error.message +
+      ". Vérifie ta connexion Internet ou réessaie plus tard.";
+  }
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if (!translatedText.value) return;
+
+  try {
+    await navigator.clipboard.writeText(translatedText.value);
+    translateStatus.textContent = "Traduction copiée.";
+  } catch (error) {
+    translatedText.select();
+    document.execCommand("copy");
+    translateStatus.textContent = "Copie effectuée.";
+  }
+});
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("txtBtn").addEventListener("click", () => {
+  if (!translatedText.value) return;
+
+  downloadFile(
+    translatedText.value,
+    "DocuTranslate-traduction.txt",
+    "text/plain;charset=utf-8"
+  );
+});
+
+document.getElementById("wordBtn").addEventListener("click", async () => {
+  if (!translatedText.value) return;
+
+  try {
+    const {Document, Packer, Paragraph} = docx;
+
+    const paragraphs = translatedText.value
+      .split("\n")
+      .map(line => new Paragraph(line));
+
+    const doc = new Document({
+      sections: [{
+        children: paragraphs
+      }]
+    });
+
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "DocuTranslate-traduction.docx";
+    a.click();
+
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    translateStatus.textContent = "Erreur Word : " + error.message;
+  }
+});
+
+document.getElementById("pdfBtn").addEventListener("click", () => {
+  if (!translatedText.value) return;
+
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    translateStatus.textContent =
+      "Autorise les fenêtres contextuelles pour exporter le PDF.";
+    return;
+  }
+
+  const content = translatedText.value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>DocuTranslate</title>
+      <style>
+        body {
+          font-family: Arial;
+          padding: 35px;
+          line-height: 1.7;
+          white-space: pre-wrap;
+        }
+      </style>
+    </head>
+    <body>${content}</body>
+    </html>
+  `);
+
+  win.document.close();
+  win.onload = () => win.print();
+});
+
+if ("serviceWorker" in navigator &&
+    location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("Service Worker :", error));
+  });
+}
+</script>
+
+</body>
+</html>
