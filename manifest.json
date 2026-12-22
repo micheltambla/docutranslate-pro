@@ -1,0 +1,13 @@
+
+{
+  "name": "DocuTranslate Pro",
+  "short_name": "DocuTranslate",
+  "description": "Application de traduction de documents et de livres.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5fa",
+  "theme_color": "#0756a5"
+}
